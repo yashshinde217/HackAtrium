@@ -338,9 +338,18 @@ tickCountdown(); setInterval(tickCountdown, 1000 * 15);
 
 /* ---------- gallery strip ---------- */
 const gal = $('#galTrack');
+const GAL_OFFICIAL = [
+  ['VIT Code Apex 2025', 'Opening session'],
+  ['VIT Code Apex 2025', 'Team build session'],
+  ['VIT Code Apex 2025', 'Mentor feedback'],
+  ['VIT Code Apex 2025', 'Project demonstrations'],
+  ['VIT Code Apex 2025', 'Closing session'],
+  ['VIT Code Apex 2.0', 'Teams at work'],
+  ['VIT Code Apex 2.0', 'Community gathering'],
+];
 ['coast1', 'stage2', 'crowd3', 'laptop4', 'night5', 'team6', 'beach7'].forEach((s, i) => gal.insertAdjacentHTML('beforeend',
-  `<figure class="gal-item" data-cursor="VIEW"><div class="ph" style="--img:url('https://picsum.photos/seed/${s}/600/750')"></div><figcaption class="gal-cap">PREVIOUS MEETUP<b>MOMENT ${i + 1}</b></figcaption></figure>`));
-gal.insertAdjacentHTML('beforeend', '<a href="/gallery" class="gal-more">VIEW<br/>ALL<em class="serif">memories</em></a>');
+  `<figure class="gal-item" data-cursor="VIEW"><div class="ph" style="--img:url('https://picsum.photos/seed/${s}/600/750')"></div><figcaption class="gal-cap">${GAL_OFFICIAL[i][0]}<b>${GAL_OFFICIAL[i][1]}</b></figcaption></figure>`));
+gal.insertAdjacentHTML('beforeend', '<a href="/gallery" class="gal-more">VIEW<br/>EVENT<em class="serif">archive</em></a>');
 $$('.gal-item', gal).forEach((g) => g.addEventListener('click', () => { location.href = '/gallery'; }));
 if (innerWidth > 640) {
   gsap.to(gal, {
@@ -395,15 +404,15 @@ $('#travelBtn').addEventListener('click', () => openModal($('#travelModal')));
 
 /* ---------- FAQ accordion ---------- */
 const FAQ = [
-  ['How long is the hackathon?', 'Hack Atrium is a non-stop 36-hour build sprint — plenty of time to ideate, ship, iterate and polish.'],
-  ['What is the team size?', 'Teams can have 2 to 4 members. Solo hackers can find teammates in our community Discord before the event.'],
-  ['When are the problem statements revealed?', 'Problem statements drop at the opening ceremony. Everything you build must be created during the event.'],
-  ['What do participants get?', 'Meals, snacks and caffeine for the full event, exclusive swag, a certificate, and plenty of chances to meet mentors and sponsors.'],
-  ['How are teams shortlisted?', 'We review team profiles and past work to build a balanced, diverse cohort. Passion counts as much as experience.'],
-  ['What should I bring?', 'Your laptop, chargers, any hardware you plan to use, and a reusable bottle. We provide Wi-Fi, power and food.'],
-  ['Will there be mentors?', 'Yes — engineers, designers and founders will be on the floor throughout to help you get unstuck.'],
-  ['Can beginners participate?', 'Absolutely. Hack Atrium is built for first-timers and veterans alike; curiosity matters more than experience.'],
-  ['Can we use pre-built projects?', 'No. Open-source libraries are fine, but your project itself must be built from scratch during the hackathon.'],
+  ['How long is the championship?', 'There are four rounds. The two build windows are a 12-hour online sprint and a separate 24-hour residential finale for qualifying teams.'],
+  ['Who can take part?', 'Season 1 is for students, independent developers and early-career engineers across India. Teams of up to four are planned. We’ll publish the minimum size and final eligibility rules before registration opens.'],
+  ['Have the tracks and problem statements been announced?', 'Tracks coming soon. We’ll share the problem statements here once they’re released.'],
+  ['What does the prize plan include?', 'The ₹4,00,000 plan includes ₹2,00,000 for the top three places, ₹70,000 for ten special awards and ₹1,30,000 in non-cash rewards. <a href="/prizes">See all prizes and awards</a>.'],
+  ['How do we advance?', 'Sprint admission follows the published selection policy. Shortlisted teams demonstrate their build online and answer technical questions. The finale is planned for 100 teams.'],
+  ['What do we submit?', 'Prepare a working prototype, source code, README, architecture diagram, demo video, test evidence and a disclosure of third-party resources and AI tools.'],
+  ['Will we have mentors?', 'Technical mentorship is planned for the finale. We’ll announce confirmed sessions, topics and access details with the schedule.'],
+  ['Can this be my first hackathon?', 'The first round helps teams meet and prepare. Check the final eligibility rules before registering. You’ll need to demonstrate working software and explain your choices.'],
+  ['Can we reuse an existing project?', 'Disclose any prior work, libraries and AI tools. Check the published competition rules for what you may reuse.'],
 ];
 const list = $('#faqList');
 FAQ.forEach(([q, a]) => list.insertAdjacentHTML('beforeend',

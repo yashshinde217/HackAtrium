@@ -8,7 +8,7 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'hackatrium-admin';
-const SITE = { name: 'Hack Atrium', season: 'S01' };
+const SITE = { name: 'HackAtrium', season: 'S01' };
 if (!process.env.ADMIN_PASSWORD) console.warn('⚠  ADMIN_PASSWORD not set — using the default "hackatrium-admin". Set it before deploying!');
 
 app.disable('x-powered-by');
@@ -21,17 +21,18 @@ app.use(express.static(path.join(__dirname, 'public'), { extensions: false }));
 const VIEWS = path.join(__dirname, 'views');
 const read = (f) => fs.readFileSync(path.join(VIEWS, f), 'utf8');
 const PAGES = {
-  '/':                 { view: 'home',     title: 'Hack Atrium S01 — Ride the Tide of Innovation', js: ['home'] },
-  '/apply':            { view: 'apply',    title: 'Apply | Hack Atrium S01', js: ['apply'] },
-  '/refer':            { view: 'refer',    title: 'Referral Program | Hack Atrium S01', js: ['refer'] },
-  '/contact':          { view: 'contact',  title: 'Contact | Hack Atrium S01', js: ['contact'] },
-  '/sponsorship':      { view: 'sponsorship', title: 'Sponsorship | Hack Atrium S01', js: ['sponsorship'] },
-  '/gallery':          { view: 'gallery',  title: 'Gallery | Hack Atrium S01', js: ['gallery'] },
-  '/about':            { view: 'about',    title: 'About | Hack Atrium S01', js: [] },
-  '/code-of-conduct':  { view: 'code-of-conduct', title: 'Code of Conduct | Hack Atrium S01', js: [] },
-  '/privacy-policy':   { view: 'privacy-policy',  title: 'Privacy Policy | Hack Atrium S01', js: [] },
-  '/terms':            { view: 'terms',    title: 'Terms & Conditions | Hack Atrium S01', js: [] },
-  '/admin':            { view: 'admin',    title: 'Admin | Hack Atrium S01', js: ['admin'], bare: true },
+  '/':                 { view: 'home',     title: 'HackAtrium Season 1 · National Hybrid Hackathon', desc: 'Build a prototype in a 12-hour virtual sprint and compete for a place in the 24-hour residential finale. Organised by ProCEZ.', js: ['home'] },
+  '/apply':            { view: 'apply',    title: 'Season 1 registration · HackAtrium', desc: 'Check registration status, eligibility updates and the official route to enter HackAtrium Season 1.', js: ['apply'] },
+  '/refer':            { view: 'refer',    title: 'Campus network · HackAtrium', desc: 'Connect your college or technology club with ProCEZ and explore campus outreach for HackAtrium Season 1.', js: ['refer'] },
+  '/contact':          { view: 'contact',  title: 'Contact ProCEZ · HackAtrium', desc: 'Ask about registration, technical rounds, the residential finale or a Season 1 partnership.', js: ['contact'] },
+  '/sponsorship':      { view: 'sponsorship', title: '56 sponsorship services · HackAtrium', desc: 'Explore workshops, technical challenges, campus outreach, event coverage and reporting. Request a proposal from ProCEZ.', js: ['sponsorship'] },
+  '/gallery':          { view: 'gallery',  title: 'Event archive · HackAtrium', desc: 'Explore photographs from earlier technology events involving HackAtrium’s organising team.', js: ['gallery'] },
+  '/about':            { view: 'about',    title: 'About ProCEZ · HackAtrium organisers', desc: 'Meet the team organising HackAtrium and explore its earlier institutional and corporate event experience.', js: [] },
+  '/prizes':           { view: 'prizes',   title: 'Prizes & awards · HackAtrium Season 1', desc: 'Explore the planned ₹4,00,000 prize pool at HackAtrium. See all three championship awards, ten special awards and the non-cash allocation.', js: [] },
+  '/code-of-conduct':  { view: 'code-of-conduct', title: 'Code of Conduct · HackAtrium', desc: 'Read the expectations for online and residential rounds and find out how to report a concern.', js: [] },
+  '/privacy-policy':   { view: 'privacy-policy',  title: 'Privacy notice · HackAtrium', desc: 'Learn how event enquiries and registration information are handled and how to contact the organiser.', js: [] },
+  '/terms':            { view: 'terms',    title: 'Participation terms · HackAtrium', desc: 'Review Season 1 eligibility, selection, project rights and prize rules before entering.', js: [] },
+  '/admin':            { view: 'admin',    title: 'Admin · HackAtrium', desc: 'HackAtrium Season 1 administration.', js: ['admin'], bare: true },
 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -42,6 +43,7 @@ function render(res, page, extra = {}, status = 200) {
   const scripts = page.js.map((j) => `<script src="/js/${j}.js"></script>`).join('\n');
   const html = layout
     .replace('{{TITLE}}', esc(page.title))
+    .replace('{{DESCRIPTION}}', esc(page.desc || 'Build a prototype in a 12-hour virtual sprint and compete for a place in the 24-hour residential finale. Organised by ProCEZ.'))
     .replace('{{BODY_CLASS}}', 'page-' + page.view + (page.bare ? ' bare' : ''))
     .replace('{{BODY}}', body)
     .replace('{{SCRIPTS}}', scripts);
@@ -187,11 +189,11 @@ app.post('/api/contact', limit(5), async (req, res) => {
     const b = req.body || {};
     const kind = b.kind === 'sponsor' ? 'sponsor' : 'general';
     const d = { first: clean(b.firstName, 60), last: clean(b.lastName, 60), email: clean(b.email, 120).toLowerCase(), phone: clean(b.phone, 20), company: clean(b.company, 100), tier: clean(b.tier, 30), msg: clean(b.message, 3000) };
-    if (!d.first) return bad(res, 'Please tell us your name.');
-    if (!EMAIL.test(d.email)) return bad(res, 'Please enter a valid email address.');
+    if (!d.first) return bad(res, kind === 'sponsor' ? 'Enter your name.' : 'Enter your first name.');
+    if (!EMAIL.test(d.email)) return bad(res, kind === 'sponsor' ? 'Enter a valid work email.' : 'Enter an email address where we can reach you.');
     if (d.phone && !PHONE.test(d.phone)) return bad(res, 'Please enter a valid phone number.');
-    if (kind === 'sponsor' && !d.company) return bad(res, 'Please tell us your company name.');
-    if (d.msg.length < 5) return bad(res, 'Please write a short message.');
+    if (kind === 'sponsor' && !d.company) return bad(res, 'Enter your organisation.');
+    if (d.msg.length < 5) return bad(res, kind === 'sponsor' ? 'Describe your partnership goal in at least five characters.' : 'Tell us what you need help with in at least five characters.');
 
     await db.query(
       'INSERT INTO enquiries (kind, first_name, last_name, email, phone, company, tier, message) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
@@ -200,7 +202,7 @@ app.post('/api/contact', limit(5), async (req, res) => {
     res.json({ ok: true });
   } catch (err) {
     console.error('Contact error:', err);
-    bad(res, 'Internal server error', 500);
+    bad(res, (req.body && req.body.kind === 'sponsor') ? 'We couldn’t confirm delivery. Please try again or email omkumargarg@vortexventures.in.' : 'We couldn’t confirm delivery. Please try again or email admin@procezo.in.', 500);
   }
 });
 
@@ -295,6 +297,6 @@ app.get('/api/admin/:table/export.csv', requireAdmin, async (req, res) => {
 
 /* 404 */
 app.use('/api', (req, res) => bad(res, 'Not found', 404));
-app.use((req, res) => render(res, { view: '404', title: 'Not found | Hack Atrium', js: [] }, {}, 404));
+app.use((req, res) => render(res, { view: '404', title: 'Page not found · HackAtrium', desc: 'We couldn’t find that HackAtrium page. The link may have changed.', js: [] }, {}, 404));
 
 app.listen(PORT, () => console.log(`🏛️ Hack Atrium running at http://localhost:${PORT}  (admin: /admin)`));

@@ -3,22 +3,22 @@ async function loadBoard() {
   const ol = $('#leaderboard');
   try {
     const { rows } = await fetch('/api/referrals/leaderboard').then((r) => r.json());
-    if (!rows.length) { ol.innerHTML = '<li class="muted">No points yet — be the first on the board!</li>'; return; }
+    if (!rows.length) { ol.innerHTML = '<li class="muted">Already have a code? Contact admin@procezo.in with your question. Please keep other people’s contact details private.</li>'; return; }
     ol.innerHTML = rows.map((r, i) => `<li><span class="lb-rank">${i + 1}</span><span class="lb-name">${escapeHTML(r.name)}<small>${escapeHTML(r.college)}</small></span><b>${r.points} pts</b></li>`).join('');
     gsap.from('#leaderboard li', { x: -30, opacity: 0, stagger: .06, duration: .6, ease: 'expo.out' });
-  } catch (e) { ol.innerHTML = '<li class="muted">Leaderboard unavailable.</li>'; }
+  } catch (e) { ol.innerHTML = '<li class="muted">Already have a code? Contact admin@procezo.in with your question. Please keep other people’s contact details private.</li>'; }
 }
 loadBoard();
 
 function showCode(code, points, existing) {
   const card = $('#codeCard');
   $('#myCode').textContent = '';
-  $('#myPoints').textContent = existing ? `Welcome back! You have ${points} points.` : 'Share it — every teammate who registers with it earns you 25 points.';
-  const link = `${location.origin}/apply?ref=${encodeURIComponent(code)}`;
-  const msg = `Join me at Hack Atrium S01 — a 36h hackathon with ₹2L+ prizes! Register with my code ${code}: ${link}`;
+  $('#myPoints').textContent = existing ? `Welcome back! You have ${points} points.` : 'Already have a code? Contact admin@procezo.in with your question. Please keep other people’s contact details private.';
+  const link = `https://www.procezo.in/#about`;
+  const msg = `Join HackAtrium Season 1, a national hybrid championship organised by ProCEZ. Build online and compete for a place in the residential finale. Explore the format at https://www.procezo.in/#about`;
   $('#waShare').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-  $('#copyCode').onclick = () => copy(code, 'Code copied!');
-  $('#copyLink').onclick = () => copy(link, 'Invite link copied!');
+  $('#copyCode').onclick = () => copy(link, 'Link copied!');
+  $('#copyLink').onclick = () => copy(link, 'Link copied!');
   card.hidden = false;
   gsap.fromTo(card, { scale: .8, opacity: 0, rotate: -3 }, { scale: 1, opacity: 1, rotate: 0, duration: .8, ease: 'back.out(1.8)' });
   // typewriter reveal of the code

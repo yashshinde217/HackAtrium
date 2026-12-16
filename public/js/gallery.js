@@ -1,10 +1,10 @@
 /* Gallery: draggable 3D dome + filterable masonry + lightbox */
-const TAGS = ['hack', 'stage', 'beach'];
+const TAGS = ['building', 'presentations', 'community'];
 const PHOTOS = Array.from({ length: 36 }, (_, i) => ({
   src: `https://picsum.photos/seed/codecoast-${i}/600/600`,
   big: `https://picsum.photos/seed/codecoast-${i}/1400/1000`,
   tag: TAGS[i % 3],
-  cap: `Season moment #${String(i + 1).padStart(2, '0')}`,
+  cap: `Earlier events involving the organising team`,
 }));
 
 /* ---------- dome ---------- */
@@ -66,7 +66,8 @@ gsap.from('.dome-item', { opacity: 0, scale: 0, duration: 1.2, stagger: { each: 
 const mas = $('#masonry');
 function renderMasonry(f) {
   const list = PHOTOS.map((p, i) => ({ ...p, i })).filter((p) => f === 'all' || p.tag === f);
-  mas.innerHTML = list.map((p, n) => `<button class="m-item" data-i="${p.i}" style="aspect-ratio:${[1, .8, 1.25, .9][n % 4]}" data-cursor="VIEW"><img src="${p.src}" alt="${escapeHTML(p.cap)}" loading="lazy"/><span>${escapeHTML(p.tag.toUpperCase())}</span></button>`).join('');
+  if (!list.length) { mas.innerHTML = '<p class="muted">There are no published photos in this category yet. <a href="/gallery">View all photos</a>.</p>'; ScrollTrigger.refresh(); return; }
+  mas.innerHTML = list.map((p, n) => `<button class="m-item" data-i="${p.i}" style="aspect-ratio:${[1, .8, 1.25, .9][n % 4]}" data-cursor="OPEN PHOTO"><img src="${p.src}" alt="${escapeHTML(p.cap)}" loading="lazy"/><span>${escapeHTML(p.tag.toUpperCase())}</span></button>`).join('');
   gsap.from('.m-item', { y: 50, opacity: 0, duration: .7, stagger: .03, ease: 'expo.out' });
   ScrollTrigger.refresh();
 }

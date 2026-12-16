@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{TITLE}}</title>
-  <meta name="description" content="Hack Atrium Season 1 — a 36-hour hackathon where code, art and innovation collide." />
+  <meta name="description" content="{{DESCRIPTION}}" />
   <meta name="theme-color" content="#80011F" />
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +19,7 @@
 <!-- page transition curtain -->
 <div class="curtain" id="curtain" aria-hidden="true">
   <div class="curtain-cols"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="curtain-logo"><img src="/assets/logo.svg" alt="" width="64" height="64" /><span class="pixel">HACK ATRIUM</span></div>
+  <div class="curtain-logo"><img src="/assets/logo.svg" alt="" width="64" height="64" /><span class="pixel">HACKATRIUM</span></div>
 </div>
 
 <!-- cursor follower (desktop) -->
@@ -27,17 +27,17 @@
 
 <!-- ================= NAV ================= -->
 <header class="nav site-nav" id="siteNav">
-  <a href="/" class="logo" aria-label="Hack Atrium home">
+  <a href="/" class="logo" aria-label="HackAtrium home">
     <img src="/assets/logo.svg" alt="" width="40" height="40" />
     <span class="logo-word">HACK<br/>ATRIUM</span>
   </a>
   <nav class="nav-pill">
     <a href="/#about">About</a>
     <a href="/#tracks">Tracks</a>
-    <a href="/#sponsors">Sponsors</a>
+    <a href="/prizes">Prizes</a>
     <a href="/gallery">Gallery</a>
     <a href="/contact">Contact</a>
-    <a href="/apply" class="nav-apply">Apply</a>
+    <a href="/apply" class="nav-apply">Registration details</a>
   </nav>
   <div class="nav-right">
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
@@ -50,14 +50,14 @@
     <a href="/"><small>01</small><span>HOME</span></a>
     <a href="/about"><small>02</small><span>ABOUT</span></a>
     <a href="/#tracks"><small>03</small><span>TRACKS</span></a>
-    <a href="/sponsorship"><small>04</small><span>SPONSORS</span></a>
+    <a href="/sponsorship"><small>04</small><span>PARTNERS</span></a>
     <a href="/gallery"><small>05</small><span>GALLERY</span></a>
-    <a href="/refer"><small>06</small><span>REFER & WIN</span></a>
+    <a href="/refer"><small>06</small><span>CAMPUS NETWORK</span></a>
     <a href="/contact"><small>07</small><span>CONTACT</span></a>
   </nav>
   <div class="menu-foot">
-    <div><span class="eyebrow">SOCIALS</span><a href="#">INSTAGRAM</a><a href="#">YOUTUBE</a><a href="#">LINKEDIN</a><a href="mailto:hello@hackatrium.dev">EMAIL</a></div>
-    <a href="/apply" class="btn btn-dark">Apply Now <span class="btn-dot">↗</span></a>
+    <div><span class="eyebrow">SOCIALS</span><a href="#">INSTAGRAM</a><a href="#">YOUTUBE</a><a href="#">LINKEDIN</a><a href="mailto:admin@procezo.in">EMAIL PROCEZ</a></div>
+    <a href="/apply" class="btn btn-dark">Registration details <span class="btn-dot">↗</span></a>
   </div>
 </div>
 </div>
@@ -65,14 +65,14 @@
 <!-- ================= REFERRAL POPUP ================= -->
 <div class="popup" id="popup" aria-hidden="true">
   <button class="popup-close" id="popupClose" aria-label="Close">&times;</button>
-  <span class="chip chip-lime">Earn 100+ points</span>
-  <h3>Catch the <em>Tide</em></h3>
-  <p>Refer friends to Hack Atrium (₹2L+ Prize Pool) and win <b>Swag & Gift Vouchers</b> for yourself!</p>
+  <span class="chip chip-lime">CAMPUS NETWORK</span>
+  <h3>Bring your club to <em>HackAtrium</em></h3>
+  <p>Share the official championship brief with your college and ask about hosting a technical session.</p>
   <div class="popup-art">
-    <span class="popup-voucher">₹1000<br/><small>VOUCHER</small></span>
+    <span class="popup-voucher">Season 1<br/><small>CAMPUS NETWORK</small></span>
   </div>
   <div class="popup-actions">
-    <a href="/refer" class="btn btn-dark btn-sm">Win Prizes <span class="btn-dot">★</span></a>
+    <a href="/refer" class="btn btn-dark btn-sm">Explore the campus network <span class="btn-dot">★</span></a>
   </div>
   <label class="popup-check"><input type="checkbox" id="popupNever" /> Don't show this again</label>
 </div>
@@ -86,31 +86,31 @@
 <!-- ================= FOOTER ================= -->
 <footer id="footer" class="footer">
   <div class="footer-card">
-    <span class="eyebrow">CONTACTS</span>
-    <a href="mailto:hello@hackatrium.dev" class="pixel foot-mail">HELLO@HACKATRIUM.DEV</a>
+    <span class="eyebrow">EVENT ENQUIRIES</span>
+    <a href="mailto:admin@procezo.in" class="pixel foot-mail">ADMIN@PROCEZO.IN</a>
     <div class="foot-grid">
       <div>
-        <span class="eyebrow">ORGANIZED BY</span>
-        <b class="foot-org">Hack Atrium Collective</b>
-        <p class="muted small">Community of Builders & Designers<br/>Panaji, Goa</p>
+        <span class="eyebrow">ORGANISED BY</span>
+        <b class="foot-org">ProCEZ</b>
+        <p class="muted small">Professional Competitive Events Zone<br/>HackAtrium Season 1</p>
         <div class="foot-logos"><img src="/assets/logo.svg" alt="" width="32" height="32"/></div>
       </div>
       <div>
         <span class="eyebrow">QUICK LINKS</span>
         <div class="foot-links">
           <div><a href="/">Home</a><a href="/about">About</a><a href="/gallery">Gallery</a><a href="/contact">Contact</a></div>
-          <div class="muted"><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/code-of-conduct">Code of Conduct</a><a href="/sponsorship">Sponsorship</a><a href="/refer">Refer & Win</a></div>
+          <div class="muted"><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms & Conditions</a><a href="/code-of-conduct">Code of Conduct</a><a href="/sponsorship">Sponsorship</a><a href="/refer">Campus network</a></div>
         </div>
         <div class="foot-people">
-          <div><span class="eyebrow">LEAD ORGANIZER</span><b>Your Name</b><a href="tel:+910000000000"><small>+91 00000 00000</small></a></div>
-          <div><span class="eyebrow">CO-ORGANIZERS</span><b>Teammate One</b><a href="tel:+910000000000"><small>+91 00000 00000</small></a><b>Teammate Two</b><a href="tel:+910000000000"><small>+91 00000 00000</small></a></div>
+          <div><span class="eyebrow">STRATEGIC PARTNERSHIPS</span><b>Om Kumar Garg, Co-Founder, ProCEZ</b><a href="mailto:omkumargarg@vortexventures.in"><small>omkumargarg@vortexventures.in</small></a></div>
+          <div><span class="eyebrow">EVENT ADMINISTRATION</span><b>Registration, eligibility and finale enquiries</b><a href="/contact"><small>Contact the team</small></a><b></b><a href="mailto:admin@procezo.in"><small></small></a></div>
         </div>
       </div>
     </div>
   </div>
   <div class="foot-bottom">
-    <small>© 2027 HACK ATRIUM. ALL RIGHTS RESERVED.</small>
-    <small>DESIGNED & DEVELOPED BY <u>Yash</u></small>
+    <small>© ProCEZ. HackAtrium Season 1.</small>
+    <small>Organised by <u>ProCEZ</u></small>
     <div class="socials"><span>SOCIAL MEDIA:</span><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a></div>
   </div>
 </footer>

@@ -5,8 +5,8 @@ let cur = 0;
 
 // prefill from query (?ref=CODE&domain=...)
 const qs = new URLSearchParams(location.search);
-if (qs.get('ref')) form.referralCode.value = qs.get('ref').toUpperCase();
-if (qs.get('domain')) form.idea.value = `Track interest: ${qs.get('domain')}\n`;
+if (qs.get('domain')) toast('Tracks coming soon. Check the current registration details below.');
+if (qs.get('ref')) { form.referralCode.value = qs.get('ref').toUpperCase(); toast('Complete registration on the official listing. Contact the team if you have a question about an earlier referral.'); }
 
 /* members */
 const membersBox = $('#members');
@@ -62,7 +62,7 @@ function go(n) {
   $$('.step').forEach((s, i) => { s.classList.toggle('on', i <= n); });
   gsap.to('#stepsFill', { width: (n / (panes.length - 1)) * 100 + '%', duration: .6, ease: 'expo.out' });
   $('#prevBtn').hidden = n === 0;
-  $('#nextBtn').innerHTML = n === panes.length - 1 ? 'Submit application <span class="btn-dot">✓</span>' : 'Next <span class="btn-dot">→</span>';
+  $('#nextBtn').innerHTML = n === panes.length - 1 ? 'Register here <span class="btn-dot">✓</span>' : 'Next <span class="btn-dot">→</span>';
 }
 function valid(pane) {
   for (const el of $$('input, textarea, select', pane)) if (!el.checkValidity()) { el.reportValidity(); return false; }
@@ -83,7 +83,7 @@ $('#nextBtn').addEventListener('click', async () => {
   $('#tTeam').textContent = d.teamName;
   $('#tTrack').textContent = d.track + ' · ' + (d.members.length + 1) + ' members';
   $('#tNo').textContent = res.ticket;
-  $('#tMsg').textContent = `We've saved your application. Shortlists are announced on March 5 by email to ${d.leaderEmail}.` + (res.referredBy ? ` Thanks for joining via ${res.referredBy}'s invite!` : '');
+  $('#tMsg').textContent = `Already registered? Check the confirmation from the registration partner. For event questions, contact admin@procezo.in.`;
   gsap.to([form, '#steps'], { opacity: 0, y: -30, duration: .4, onComplete: () => {
     form.hidden = true; $('#steps').hidden = true;
     const t = $('#ticket'); t.hidden = false;
