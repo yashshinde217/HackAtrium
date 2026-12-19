@@ -338,17 +338,12 @@ tickCountdown(); setInterval(tickCountdown, 1000 * 15);
 
 /* ---------- gallery strip ---------- */
 const gal = $('#galTrack');
-const GAL_OFFICIAL = [
-  ['VIT Code Apex 2025', 'Opening session'],
-  ['VIT Code Apex 2025', 'Team build session'],
-  ['VIT Code Apex 2025', 'Mentor feedback'],
-  ['VIT Code Apex 2025', 'Project demonstrations'],
-  ['VIT Code Apex 2025', 'Closing session'],
-  ['VIT Code Apex 2.0', 'Teams at work'],
-  ['VIT Code Apex 2.0', 'Community gathering'],
+const GAL_FILES = [
+  'OAK_8377.jpg', 'OAK_8480.jpg', 'OAK_8481.jpg', 'OAK_8483.jpg',
+  'OAK_8489.jpg', 'OAK_8491.jpg', 'OAK_8494.jpg',
 ];
-['coast1', 'stage2', 'crowd3', 'laptop4', 'night5', 'team6', 'beach7'].forEach((s, i) => gal.insertAdjacentHTML('beforeend',
-  `<figure class="gal-item" data-cursor="VIEW"><div class="ph" style="--img:url('https://picsum.photos/seed/${s}/600/750')"></div><figcaption class="gal-cap">${GAL_OFFICIAL[i][0]}<b>${GAL_OFFICIAL[i][1]}</b></figcaption></figure>`));
+GAL_FILES.forEach((name, i) => gal.insertAdjacentHTML('beforeend',
+  `<figure class="gal-item" data-cursor="VIEW"><div class="ph" style="--img:url('/images/${name.replace(/ /g, '%20').replace(/,/g, '%2C')}')"></div></figure>`));
 gal.insertAdjacentHTML('beforeend', '<a href="/gallery" class="gal-more">VIEW<br/>EVENT<em class="serif">archive</em></a>');
 $$('.gal-item', gal).forEach((g) => g.addEventListener('click', () => { location.href = '/gallery'; }));
 if (innerWidth > 640) {

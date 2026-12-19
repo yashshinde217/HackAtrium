@@ -1,11 +1,22 @@
 /* Gallery: draggable 3D dome + filterable masonry + lightbox */
+const FILES = [
+  '20260731_113620.jpg', 'DJI_0225.JPG', 'DJI_0228.JPG', 'IMG_2627.jpg',
+  'IMG_5457.JPG', 'IMG_8984.JPG', 'IMG_8996.JPG', 'IMG_9014.JPG',
+  'OAK_8377.jpg', 'OAK_8480.jpg', 'OAK_8481.jpg', 'OAK_8483.jpg',
+  'OAK_8489.jpg', 'OAK_8491.jpg', 'OAK_8494.jpg', 'OAK_8511.jpg',
+  'OAK_8534.JPG', 'OAK_8537.JPG', 'OAK_8585.jpg', 'OAK_8604.jpg',
+  'OAK_8615.jpg', 'OAK_8618.jpg', 'OAK_8627.jpg', 'OAK_8689.jpg',
+  'Seminar Hall with Chairs, Extension boards_3.jpeg'
+];
 const TAGS = ['building', 'presentations', 'community'];
-const PHOTOS = Array.from({ length: 36 }, (_, i) => ({
-  src: `https://picsum.photos/seed/codecoast-${i}/600/600`,
-  big: `https://picsum.photos/seed/codecoast-${i}/1400/1000`,
-  tag: TAGS[i % 3],
-  cap: `Earlier events involving the organising team`,
-}));
+const PHOTOS = Array.from({ length: 36 }, (_, i) => {
+  const name = FILES[i % FILES.length].replace(/ /g, '%20').replace(/,/g, '%2C');
+  return {
+    src: `/images/${name}`,
+    big: `/images/${name}`,
+    tag: TAGS[i % 3],
+  };
+});
 
 /* ---------- dome ---------- */
 const dome = $('#dome'), wrap = $('#domeWrap');
@@ -27,7 +38,6 @@ function buildDome() {
       el.style.transform = `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(${radius}px)`;
       el.style.backgroundImage = `url(${p.src})`;
       el.dataset.i = PHOTOS.indexOf(p);
-      el.setAttribute('aria-label', p.cap);
       dome.appendChild(el);
     }
   }
@@ -67,7 +77,7 @@ const mas = $('#masonry');
 function renderMasonry(f) {
   const list = PHOTOS.map((p, i) => ({ ...p, i })).filter((p) => f === 'all' || p.tag === f);
   if (!list.length) { mas.innerHTML = '<p class="muted">There are no published photos in this category yet. <a href="/gallery">View all photos</a>.</p>'; ScrollTrigger.refresh(); return; }
-  mas.innerHTML = list.map((p, n) => `<button class="m-item" data-i="${p.i}" style="aspect-ratio:${[1, .8, 1.25, .9][n % 4]}" data-cursor="OPEN PHOTO"><img src="${p.src}" alt="${escapeHTML(p.cap)}" loading="lazy"/><span>${escapeHTML(p.tag.toUpperCase())}</span></button>`).join('');
+  mas.innerHTML = list.map((p, n) => `<button class="m-item" data-i="${p.i}" style="aspect-ratio:${[1, .8, 1.25, .9][n % 4]}" data-cursor="OPEN PHOTO"><img src="${p.src}" alt="" loading="lazy"/><span>${escapeHTML(p.tag.toUpperCase())}</span></button>`).join('');
   gsap.from('.m-item', { y: 50, opacity: 0, duration: .7, stagger: .03, ease: 'expo.out' });
   ScrollTrigger.refresh();
 }
@@ -87,7 +97,6 @@ function showLB(i, dir = 0) {
   const img = $('#lbImg');
   gsap.to(img, { x: -40 * dir, opacity: 0, duration: dir ? .2 : 0, onComplete: () => {
     img.src = PHOTOS[cur].big;
-    $('#lbCap').textContent = PHOTOS[cur].cap;
     gsap.fromTo(img, { x: 40 * dir, opacity: 0, scale: dir ? 1 : .85 }, { x: 0, opacity: 1, scale: 1, duration: .5, ease: 'expo.out' });
   } });
 }

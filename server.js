@@ -14,6 +14,7 @@ if (!process.env.ADMIN_PASSWORD) console.warn('⚠  ADMIN_PASSWORD not set — u
 app.disable('x-powered-by');
 app.use(express.json({ limit: '50kb' }));
 app.use(express.static(path.join(__dirname, 'public'), { extensions: false }));
+app.use('/images', express.static(path.join(__dirname, 'images')));
 
 /* ------------------------------------------------------------------ */
 /* Page rendering: views/<page>.html is wrapped in views/layout.html  */
